@@ -240,6 +240,10 @@
   .badge.dev{background:var(--accent-soft);color:#c2400e}
   .pcard h3{font-size:clamp(21px,2.2vw,26px);font-weight:800;letter-spacing:-0.035em;margin:18px 0 12px}
   .pcard p{color:var(--ink-2);font-size:15.5px;line-height:1.62}
+  .pcard .plink{display:inline-block;margin-top:16px;font-size:14.5px;font-weight:800;
+    color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:2px;
+    transition:color .2s ease}
+  .pcard .plink:hover{color:var(--accent)}
 
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,34px);margin-top:56px}
   @media(max-width:880px){.steps{grid-template-columns:1fr 1fr}}
@@ -462,6 +466,7 @@
         <span class="badge live">● Live</span>
         <h3>AI.Reply — Gmail assistant</h3>
         <p>A production Chrome extension that drafts replies inside Gmail. Published on the Chrome Web Store, used by real people, maintained through real reviews and real breakage. This is the standard every client build is held to.</p>
+        <a class="plink" href="https://chromewebstore.google.com/detail/aireply-your-one-click-em/ofgchkegobdcjigaiilenhhcfdkognnk" target="_blank" rel="noopener">View it on the Chrome Web Store ↗</a>
       </div>
       <div class="pcard rv">
         <span class="badge dev">● In development</span>
