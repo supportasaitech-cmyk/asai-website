@@ -280,8 +280,32 @@ document.getElementById("payBtn").addEventListener("click", () => {
         amt: plan.amount
       });
       if(customMonths) q.append("months", customMonths);
-      
-      location.href = "invoice.html?" + q.toString();
+
+      var dest = "invoice.html?" + q.toString();
+
+      /* Record the sale in GA4 before leaving the page. The old code redirected
+         immediately, so `purchase` never had time to send and revenue was never
+         tracked. Redirect on the event callback, with a timeout fallback so a
+         blocked or slow gtag can never strand a paying customer here. */
+      var moved = false;
+      function go(){ if(!moved){ moved = true; location.href = dest; } }
+      if (typeof gtag === 'function') {
+        gtag('event', 'purchase', {
+          transaction_id: response.razorpay_payment_id,
+          value: plan.amount,
+          currency: 'INR',
+          items: [{
+            item_id: planKey,
+            item_name: plan.name,
+            price: plan.amount,
+            quantity: customMonths || 1
+          }],
+          event_callback: go
+        });
+        setTimeout(go, 1500);
+      } else {
+        go();
+      }
     }
   });
   rzp.on("payment.failed", function (resp) {
