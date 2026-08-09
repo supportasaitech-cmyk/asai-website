@@ -73,6 +73,9 @@
     --line:rgba(20,18,15,0.13);
     --line-2:rgba(20,18,15,0.24);
     --accent:#FF5A1F;
+    /* Same orange, darkened only for small text so it clears WCAG 4.5:1 on
+       light backgrounds. --accent stays bright for buttons, fills and borders. */
+    --accent-deep:#C2410C;
     --accent-soft:rgba(255,90,31,0.10);
     --wa:#25D366;
     --r-lg:26px; --r-md:16px;
@@ -87,7 +90,7 @@
   a{color:inherit;text-decoration:none}
   ::selection{background:var(--accent);color:#fff}
   .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad);position:relative}
-  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent)}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-deep)}
 
   /* ---------- NAV ---------- */
   nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;
@@ -95,14 +98,14 @@
     background:rgba(248,247,244,0.84);border-bottom:1px solid transparent;transition:border-color .3s ease}
   nav.stuck{border-bottom-color:var(--line)}
   .logo{font-weight:800;font-size:19px;letter-spacing:-0.035em}
-  .logo .ai{color:var(--accent)}
+  .logo .ai{color:var(--accent-deep)}
   .nav-links{display:flex;align-items:center;gap:32px}
   .nav-links a{font-size:15px;font-weight:600;color:var(--ink-2);transition:color .2s ease}
-  .nav-links a:hover{color:var(--accent)}
+  .nav-links a:hover{color:var(--accent-deep)}
   .nav-cta{font-size:15px;font-weight:700;color:var(--ink);position:relative;padding-bottom:3px}
   .nav-cta:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);
     transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
-  .nav-cta:hover{color:var(--accent)}
+  .nav-cta:hover{color:var(--accent-deep)}
   .nav-cta:hover:after{transform:scaleX(1);transform-origin:left}
   .burger{display:none;width:44px;height:44px;border:1px solid var(--line-2);border-radius:50%;background:transparent;
     cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
@@ -169,7 +172,7 @@
   .pill-detail{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--tint);
     border-radius:9px;padding:9px 12px;margin-bottom:15px;line-height:1.4;
     display:flex;align-items:center;gap:7px}
-  .pill-detail b{color:var(--accent);font-weight:800}
+  .pill-detail b{color:var(--accent-deep);font-weight:800}
   @media(max-width:520px){ .pills{grid-template-columns:1fr} }
 
   .fl{display:block;font-size:11.5px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
@@ -223,7 +226,7 @@
   @media(max-width:880px){.pillars{grid-template-columns:1fr}}
   .pillar{background:var(--bg-2);padding:clamp(30px,3.6vw,46px);transition:background .4s var(--ease)}
   .pillar:hover{background:var(--tint)}
-  .pillar .pn{font-size:12.5px;font-weight:800;letter-spacing:0.12em;color:var(--accent)}
+  .pillar .pn{font-size:12.5px;font-weight:800;letter-spacing:0.12em;color:var(--accent-deep)}
   .pillar h3{font-size:clamp(22px,2.3vw,27px);font-weight:800;letter-spacing:-0.035em;margin:18px 0 13px}
   .pillar p{color:var(--ink-2);font-size:15.5px;line-height:1.62}
   .pillar .caps{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:7px}
@@ -243,12 +246,12 @@
   .pcard .plink{display:inline-block;margin-top:16px;font-size:14.5px;font-weight:800;
     color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:2px;
     transition:color .2s ease}
-  .pcard .plink:hover{color:var(--accent)}
+  .pcard .plink:hover{color:var(--accent-deep)}
 
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,34px);margin-top:56px}
   @media(max-width:880px){.steps{grid-template-columns:1fr 1fr}}
   @media(max-width:520px){.steps{grid-template-columns:1fr;gap:32px}}
-  .step .sn{font-size:13px;font-weight:800;letter-spacing:0.1em;color:var(--accent);padding-bottom:15px;
+  .step .sn{font-size:13px;font-weight:800;letter-spacing:0.1em;color:var(--accent-deep);padding-bottom:15px;
     border-bottom:1.5px solid var(--line);display:block;margin-bottom:18px}
   .step h3{font-size:18.5px;font-weight:800;letter-spacing:-0.028em;margin-bottom:9px}
   .step p{color:var(--ink-2);font-size:14.8px;line-height:1.62}
@@ -271,7 +274,7 @@
   .fbrand p{color:var(--ink-2);font-size:15px;max-width:34ch;margin-top:14px;line-height:1.62}
   .fcol h3{font-size:12px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px}
   .fcol a{display:block;color:var(--ink-2);font-size:15px;font-weight:600;padding:6px 0;transition:color .2s ease}
-  .fcol a:hover{color:var(--accent)}
+  .fcol a:hover{color:var(--accent-deep)}
   .fbot{border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;
     flex-wrap:wrap;gap:14px;color:var(--ink-3);font-size:14px;font-weight:600}
 
@@ -338,7 +341,7 @@
   <a href="#proof">Proof</a>
   <a href="pricing.html">Pricing</a>
   <a href="free-tools.html">Free tools</a>
-  <a href="#start" style="color:var(--accent)">Start a project</a>
+  <a href="#start" style="color:var(--accent-deep)">Start a project</a>
 </div>
 
 <!-- ============ HERO ============ -->
