@@ -1,35 +1,37 @@
 # ASAI Technology
-> Digital services studio in Noida, Uttar Pradesh, India, serving Delhi NCR and clients worldwide. Builds custom hand-coded websites, business process automation, and growth systems. First working build delivered within 24 hours. Clients own all source code — no lock-in, no recurring platform fee.
 
-## Pricing (indicative, India)
-- Business website, 2–5 pages: ₹5,000–₹7,000
-- Larger site, 6–10 pages: ₹15,000–₹22,000
-- Store or platform, 10+ pages: ₹30,000–₹40,000
-- Add-ons quoted separately: online store, payments, bookings, blog/CMS, SEO + AI search (GEO), AI chat assistant
-- International projects are scoped and quoted individually rather than converted from rupees
-- Free cost calculator: https://asaitechnology.com/website-cost-calculator
+> Digital services studio in Noida, Uttar Pradesh, India, serving Delhi NCR and clients worldwide. Builds custom hand-coded websites, business process automation, and growth systems. First working build delivered within 24 hours. Clients own all source code — no lock-in and no recurring platform fee.
+
+Indicative India pricing: a 2–5 page business website is ₹5,000–₹7,000, a 6–10 page site is ₹15,000–₹22,000, and a store or platform with 10+ pages starts near ₹30,000. Add-ons such as an online store, payments, bookings, a blog, SEO with AI-search optimisation, or an AI chat assistant are quoted on top. International projects are scoped and quoted individually rather than converted from rupees. Delivery is about 3 days for 2–5 pages, 5–7 days for 6–10 pages, and 1–2 weeks for larger builds, with rush delivery available at +20%. Payments are handled through Razorpay.
 
 ## Services
-- Websites: hand-coded, fast, premium design, no templates or page builders
-- SEO & GEO: technical SEO, Core Web Vitals, schema.org structured data, visibility in Google and AI search
-- Process automation: lead follow-up, invoicing, data moved between apps, scheduled reports, API integrations
-- Browser extensions: Manifest V3, Chrome Web Store publishing (maker of AI.Reply)
-- Social media marketing: brand systems, content calendars, tracked results
-- Design & branding: identity systems, not one-off logos
 
-## Delivery
-- First working build within 24 hours of a complete brief
-- 2–5 pages: about 3 days | 6–10 pages: 5–7 days | 10+ pages: 1–2 weeks
-- Rush delivery available at +20%
-- Payments via Razorpay (UPI, cards, netbanking)
+- [Custom website development](https://asaitechnology.com/custom-website-development): Hand-coded websites built without templates or page builders, for speed, search ranking and no platform lock-in.
+- [Business process automation](https://asaitechnology.com/automation): Removing repetitive manual work such as lead follow-up, invoicing, moving data between apps, and scheduled reporting.
+- [SEO and AI-search visibility](https://asaitechnology.com/seo): Technical SEO, Core Web Vitals, structured data, and visibility in both Google and AI search engines.
+- [Social media marketing](https://asaitechnology.com/smm): Brand systems, content calendars and tracked results rather than ad-hoc posting.
+- [Browser extensions](https://asaitechnology.com/extensions): Manifest V3 Chrome extensions, built and published to the Chrome Web Store.
+- [Brand identity design](https://asaitechnology.com/brand-identity-design): Identity systems covering colour, type and templates, not one-off logos.
 
-## Free tools (no signup, nothing stored)
-- Website cost calculator: https://asaitechnology.com/website-cost-calculator
-- Automation savings calculator: https://asaitechnology.com/automation-savings-calculator
-- Free website scorecard: https://asaitechnology.com/free-website-audit
-- GST invoice generator: https://asaitechnology.com/free-invoice-generator
+## Free tools
 
-## Contact
-- WhatsApp/Phone: +91 98166 89339
-- Email: support.asaitech@gmail.com
-- Website: https://asaitechnology.com
+- [Website cost calculator](https://asaitechnology.com/website-cost-calculator): Estimates what a website should cost based on pages, features, design depth and timeline.
+- [Automation savings calculator](https://asaitechnology.com/automation-savings-calculator): Works out the yearly hours and money lost to repetitive manual tasks.
+- [Free website scorecard](https://asaitechnology.com/free-website-audit): A human review of an existing site across speed, mobile, SEO, AI-search readiness, conversion and design.
+- [GST invoice generator](https://asaitechnology.com/free-invoice-generator): Creates a GST-ready invoice and downloads it as a PDF.
+
+## Guides
+
+- [How much does a business website cost in 2026](https://asaitechnology.com/how-much-does-a-website-cost): DIY builders, freelancers, agencies and custom studios compared in real numbers.
+- [How much does a website cost in India](https://asaitechnology.com/website-cost-india): What ₹5,000, ₹15,000 and ₹50,000 budgets actually buy, and the hidden costs.
+- [What to automate first](https://asaitechnology.com/business-process-automation-guide): How to identify which repetitive tasks are worth automating before spending anything.
+- [Technical SEO checklist](https://asaitechnology.com/technical-seo-guide): Indexing, speed, local SEO and structured data for small and mid-size businesses.
+- [SEO explained simply](https://asaitechnology.com/seo-explained-simply): Search engine optimisation in plain words, without jargon.
+- [Choosing a website developer in Noida](https://asaitechnology.com/website-developer-noida): What to check before hiring, and the questions worth asking.
+
+## Optional
+
+- [Pricing](https://asaitechnology.com/pricing): Fixed website packages with online payment.
+- [About](https://asaitechnology.com/about): Background on the studio and how it works.
+- [All free tools](https://asaitechnology.com/free-tools): Index of every free tool.
+- [Contact](https://asaitechnology.com/get-started): WhatsApp +91 98166 89339, email support.asaitech@gmail.com.
