@@ -54,9 +54,13 @@
   .wa-float:hover { transform:translateY(-3px) scale(1.05); }
   .wa-float svg { width:29px; height:29px; }
 
-  /* image logo replaces the old text mark; height fixed so nav height never shifts */
-  .logo img,.nav-logo img{height:26px;width:auto;display:block}
-  @media(max-width:600px){.logo img,.nav-logo img{height:22px}}
+  /* Image logo. Height is fixed so the nav never jumps while it loads.
+     It wipes in from the left on page load — same reveal language as the headline. */
+  .logo img,.nav-logo img{height:48px;width:auto;display:block;
+    clip-path:inset(0 100% 0 0);opacity:0;
+    animation:logoIn .85s cubic-bezier(.22,1,.36,1) .12s forwards}
+  @keyframes logoIn{to{clip-path:inset(0 0 0 0);opacity:1}}
+  @media(max-width:600px){.logo img,.nav-logo img{height:38px}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ETPMSBSL9H"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ETPMSBSL9H');</script></head>
 <body>
