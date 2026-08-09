@@ -124,11 +124,15 @@
     .preview-wrap { position:static; }
     .invoice { border:none; box-shadow:none; border-radius:0; padding:12px; }
   }
+
+  /* image logo replaces the old text mark; height fixed so nav height never shifts */
+  .logo img,.nav-logo img{height:26px;width:auto;display:block}
+  @media(max-width:600px){.logo img,.nav-logo img{height:22px}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ETPMSBSL9H"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ETPMSBSL9H');</script></head>
 <body>
 <nav>
-  <a class="nav-logo" href="index.html">AS<span class="ai">AI</span><span class="t">Technology</span></a>
+  <a class="nav-logo" href="index.html"><img src="asai-logo.png" alt="ASAI Technology"></a>
   <div class="nav-r">
     <a class="tl" href="free-tools.html">More free tools</a>
     <a class="nav-wa" href="https://wa.me/919816689339?text=Hi%20ASAI%2C%20I%20want%20a%20website" target="_blank" rel="noopener">WhatsApp ↗</a>

@@ -57,11 +57,15 @@
   footer span, footer a { color:rgba(243,241,235,0.6); text-decoration:none; }
   footer a:hover { color:#F3F1EB; }
   @media (max-width:700px){ nav{padding:16px 20px;} main{padding:120px 18px 60px;} footer{padding:24px 20px;} }
+
+  /* image logo replaces the old text mark; height fixed so nav height never shifts */
+  .logo img,.nav-logo img{height:26px;width:auto;display:block}
+  @media(max-width:600px){.logo img,.nav-logo img{height:22px}}
 </style>
 </head>
 <body>
 <nav>
-  <a class="logo" href="index.html">AS<span class="ai">AI</span><span class="t">Technology</span></a>
+  <a class="logo" href="index.html"><img src="asai-logo.png" alt="ASAI Technology"></a>
   <a class="back" href="blog.html">&larr; All guides</a>
 </nav>
 <main>

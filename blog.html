@@ -63,11 +63,15 @@
   .card h2 { margin:0 0 8px; font-size:21px; line-height:1.25; }
   .card p { font-size:14.5px; margin-bottom:12px; }
   .card .rd { font-size:13px; font-weight:700; color:var(--ink); }
+
+  /* image logo replaces the old text mark; height fixed so nav height never shifts */
+  .logo img,.nav-logo img{height:26px;width:auto;display:block}
+  @media(max-width:600px){.logo img,.nav-logo img{height:22px}}
 </style>
 </head>
 <body>
 <nav>
-  <a class="logo" href="index.html">AS<span class="ai">AI</span><span class="t">Technology</span></a>
+  <a class="logo" href="index.html"><img src="asai-logo.png" alt="ASAI Technology"></a>
   <a class="back" href="index.html">&larr; Home</a>
 </nav>
 <main>

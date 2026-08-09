@@ -95,12 +95,16 @@
     body { background:#fff; }
     .sheet { box-shadow:none; border:none; margin:0; max-width:100%; padding:20px 10px; }
   }
+
+  /* image logo replaces the old text mark; height fixed so nav height never shifts */
+  .logo img,.nav-logo img{height:26px;width:auto;display:block}
+  @media(max-width:600px){.logo img,.nav-logo img{height:22px}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ETPMSBSL9H"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ETPMSBSL9H');</script></head>
 <body>
 
 <div class="topbar">
-  <a class="logo" href="index.html">AS<span style="color:#FF4D00">AI</span><sup>®</sup></a>
+  <a class="logo" href="index.html"><img src="asai-logo.png" alt="ASAI Technology"></a>
   <div class="actions">
     <a class="btn" href="index.html">← Home</a>
     <button class="btn solid" onclick="window.print()">Download / Print PDF ↓</button>

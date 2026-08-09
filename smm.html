@@ -53,11 +53,15 @@
     box-shadow:0 12px 36px rgba(37,211,102,0.45); transition:transform 0.22s; }
   .wa-float:hover { transform:translateY(-3px) scale(1.05); }
   .wa-float svg { width:29px; height:29px; }
+
+  /* image logo replaces the old text mark; height fixed so nav height never shifts */
+  .logo img,.nav-logo img{height:26px;width:auto;display:block}
+  @media(max-width:600px){.logo img,.nav-logo img{height:22px}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ETPMSBSL9H"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ETPMSBSL9H');</script></head>
 <body>
 <nav>
-  <a class="logo" href="index.html">AS<span class="ai">AI</span><span class="t">Technology</span></a>
+  <a class="logo" href="index.html"><img src="asai-logo.png" alt="ASAI Technology"></a>
   <a class="back" href="index.html#services">&larr; All services</a>
 </nav>
 <main>
