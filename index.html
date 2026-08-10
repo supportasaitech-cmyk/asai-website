@@ -250,9 +250,10 @@
   .pcard .plink:hover{color:var(--accent-deep)}
 
   /* client work — deliberately one card, sized to feel like a feature not a filler grid */
-  .work{margin-top:52px}
+  .work{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media(max-width:900px){.work{grid-template-columns:1fr}}
   .wmeta{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-2);
-    padding:clamp(28px,3.4vw,46px);max-width:760px;
+    padding:clamp(26px,3vw,38px);
     transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
   .wmeta:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(20,18,15,0.07)}
   .wmeta h3{font-size:clamp(23px,2.5vw,30px);font-weight:800;letter-spacing:-0.035em;margin:18px 0 5px}
@@ -518,7 +519,7 @@
   <div class="wrap">
     <span class="sec-tag eyebrow rv">Client work</span>
     <h2 class="rv">Built, launched, still running.</h2>
-    <p class="sec-lead rv">You can open this one and use it right now. No mockups, no case-study screenshots of things that never shipped.</p>
+    <p class="sec-lead rv">You can open these and use them right now. No mockups, no case-study screenshots of things that never shipped.</p>
 
     <div class="work rv">
       <div class="wmeta">
@@ -534,6 +535,19 @@
           <li>Owner-managed — no developer needed to update it</li>
         </ul>
         <a class="plink" href="https://labelsaniyasharma.com/" target="_blank" rel="noopener">Visit the live store ↗</a>
+      </div>
+      <div class="wmeta">
+        <img class="shot" src="white-rabbit.jpg" alt="White Rabbit Moscow restaurant website" loading="lazy" width="1000" height="439">
+        <span class="badge live">● Live</span>
+        <h3>White Rabbit, Moscow</h3>
+        <p class="wkind">Fine dining · restaurant site</p>
+        <p>A restaurant site built around atmosphere first — full-bleed imagery, menu presentation and reservations, tuned to load fast despite heavy visuals. Delivered the majority of the build as part of a wider team.</p>
+        <ul class="wlist">
+          <li>Image-led layout without the usual speed penalty</li>
+          <li>Menu and reservation flow</li>
+          <li>Built for phone-first browsing</li>
+        </ul>
+        <a class="plink" href="https://whiterabbitmoscow.ru/" target="_blank" rel="noopener">Visit the live site ↗</a>
       </div>
     </div>
   </div>
