@@ -217,7 +217,7 @@
 
   /* ---------- SECTIONS ---------- */
   section{padding:clamp(70px,9vw,120px) 0}
-  .sec-tag{display:block;margin-bottom:20px}
+  .sec-tag{display:block;margin-bottom:18px;font-size:15px;letter-spacing:0.13em}
   h2{font-size:clamp(29px,4.2vw,54px);font-weight:800;letter-spacing:-0.045em;line-height:1.06;
     max-width:19ch;text-wrap:balance;margin-bottom:20px}
   .sec-lead{font-size:clamp(16.5px,1.5vw,19px);color:var(--ink-2);max-width:56ch;line-height:1.6;text-wrap:balance}
@@ -250,10 +250,10 @@
   .pcard .plink:hover{color:var(--accent-deep)}
 
   /* client work — deliberately one card, sized to feel like a feature not a filler grid */
-  .work{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .work{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
   @media(max-width:900px){.work{grid-template-columns:1fr}}
   .wmeta{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-2);
-    padding:clamp(26px,3vw,38px);
+    padding:clamp(26px,3vw,38px);display:flex;flex-direction:column;
     transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
   .wmeta:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(20,18,15,0.07)}
   .wmeta h3{font-size:clamp(23px,2.5vw,30px);font-weight:800;letter-spacing:-0.035em;margin:18px 0 5px}
@@ -264,12 +264,13 @@
   .wlist li{position:relative;padding-left:22px;font-size:15px;color:var(--ink-2);line-height:1.5}
   .wlist li:before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;
     border-radius:50%;background:var(--accent)}
-  .wmeta .plink{display:inline-block;margin-top:22px;font-size:14.5px;font-weight:800;
+  .wmeta .wlist{flex:1}
+  .wmeta .plink{display:inline-block;margin-top:22px;align-self:flex-start;font-size:14.5px;font-weight:800;
     color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:2px;transition:color .2s ease}
   .wmeta .plink:hover{color:var(--accent-deep)}
   .shot{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);
     margin:20px 0 4px;background:var(--tint)}
-  .wmeta .shot{margin:0 0 22px}
+  .wmeta .shot{margin:0 0 22px;aspect-ratio:16/9;object-fit:cover;object-position:top center}
 
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,34px);margin-top:56px}
   @media(max-width:880px){.steps{grid-template-columns:1fr 1fr}}
@@ -494,8 +495,8 @@
 <section id="proof">
   <div class="wrap">
     <span class="sec-tag eyebrow rv">Proof</span>
-    <h2 class="rv">We ship our own software.</h2>
-    <p class="sec-lead rv">The fastest way to judge a studio is to look at what it has actually released — not what it promises. Everything we build for clients comes from the same workshop.</p>
+    <h2 class="rv">We build our own software too.</h2>
+    <p class="sec-lead rv">Not just client projects. These are our own products — live, used every day, and maintained by us.</p>
 
     <div class="proof">
       <div class="pcard rv">
@@ -518,8 +519,8 @@
 <section id="work">
   <div class="wrap">
     <span class="sec-tag eyebrow rv">Client work</span>
-    <h2 class="rv">Built, launched, still running.</h2>
-    <p class="sec-lead rv">You can open these and use them right now. No mockups, no case-study screenshots of things that never shipped.</p>
+    <h2 class="rv">Websites we have built.</h2>
+    <p class="sec-lead rv">Real sites, live right now. Open them and see for yourself.</p>
 
     <div class="work rv">
       <div class="wmeta">
@@ -573,10 +574,10 @@
 <section>
   <div class="wrap">
     <div class="final rv">
-      <h2>Your business should outlast your attention.</h2>
-      <p>Tell us what to build. You'll have an honest answer today and something working tomorrow.</p>
+      <h2>Ready to start?</h2>
+      <p>Tell us what you need. You get a straight answer today and a working draft in 24 hours.</p>
       <div class="final-btns">
-        <a class="btn solid" href="#start">Start your project</a>
+        <a class="btn solid" href="get-started.html">Get my price</a>
         <a class="btn ghost" href="https://wa.me/919816689339?text=Hi%20ASAI%2C%20I%27d%20like%20to%20discuss%20a%20project" target="_blank" rel="noopener">Message on WhatsApp</a>
       </div>
     </div>
