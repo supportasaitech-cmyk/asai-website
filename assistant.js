@@ -21,21 +21,20 @@
   .asai-cap svg{width:20px;height:20px;flex:0 0 auto}
   .asai-wa{background:#25D366;color:#fff}
   .asai-ask{background:#14120F;color:#fff}
-  .asai-ask .d{width:8px;height:8px;border-radius:50%;background:#FF5A1F;flex:0 0 auto;
-    box-shadow:0 0 0 0 rgba(255,90,31,.7);animation:asaiPing 2.6s infinite}
-  @keyframes asaiPing{0%{box-shadow:0 0 0 0 rgba(255,90,31,.55)}70%{box-shadow:0 0 0 11px rgba(255,90,31,0)}
-    100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+  .asai-ask .d{width:8px;height:8px;border-radius:50%;background:#E26220;flex:0 0 auto;
+    box-shadow:0 0 0 0 rgba(226,98,32,.7);animation:asaiPing 2.6s infinite}
+  @keyframes asaiPing{0%{box-shadow:0 0 0 0 rgba(226,98,32,.55)}70%{box-shadow:0 0 0 11px rgba(226,98,32,0)}
+    100%{box-shadow:0 0 0 0 rgba(226,98,32,0)}}
 
   /* the panel starts as the capsule and grows into itself */
   .asai{position:fixed;right:22px;bottom:22px;z-index:401;width:168px;height:50px;border-radius:100px;
-    background:rgba(20,18,15,.62);backdrop-filter:blur(26px) saturate(150%);
-    -webkit-backdrop-filter:blur(26px) saturate(150%);
+    background:linear-gradient(168deg,#1D1A16 0%,#14120F 55%,#100E0C 100%);
     color:#fff;overflow:hidden;opacity:0;pointer-events:none;
     font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.5;
     box-shadow:0 14px 34px rgba(20,18,15,.24);
     transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),
       border-radius .5s cubic-bezier(.22,1,.36,1),opacity .18s ease,box-shadow .5s ease}
-  .asai.open{width:370px;height:552px;max-width:calc(100vw - 32px);max-height:calc(100vh - 44px);
+  .asai.open{width:370px;height:442px;max-width:calc(100vw - 32px);max-height:calc(100vh - 44px);
     border-radius:22px;opacity:1;pointer-events:auto;box-shadow:0 30px 80px rgba(20,18,15,.42)}
   .asai-in{position:absolute;inset:0;display:flex;flex-direction:column;z-index:1;
     opacity:0;transition:opacity .28s ease .22s}
@@ -43,13 +42,13 @@
 
   /* light travelling round the border, faster while thinking */
   .asai-ring{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0;
-    padding:1.5px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    padding:1.8px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
     -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
     mask-composite:exclude;opacity:0;transition:opacity .4s ease .28s}
   .asai.open .asai-ring{opacity:1}
   .asai-ring:before{content:'';position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;
     transform:translate(-50%,-50%);
-    background:conic-gradient(transparent 0 72%,rgba(255,90,31,.30) 83%,#FF7A45 92%,transparent 100%);
+    background:conic-gradient(transparent 0 68%,rgba(226,98,32,.42) 80%,#FF9A5E 92%,transparent 100%);
     animation:asaiSpin 6s linear infinite}
   @keyframes asaiSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
   .asai.think .asai-ring:before{animation-duration:1.1s}
@@ -74,13 +73,19 @@
   .asai-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:4px}
 
   .asai-msg{max-width:88%;font-size:14.5px;padding:11px 13px;border-radius:14px;
-    opacity:0;transform:translateY(6px);animation:asaiRise .4s cubic-bezier(.22,1,.36,1) forwards}
+    opacity:0;transform:translateY(6px);animation:asaiRise .4s cubic-bezier(.22,1,.36,1) forwards;
+    transition:opacity .5s ease,transform .5s ease}
+  .asai-msg .w{display:inline-block;opacity:0;filter:blur(5px);transform:translateY(5px);
+    animation:asaiWord .4s cubic-bezier(.22,1,.36,1) forwards}
+  @keyframes asaiWord{to{opacity:1;filter:none;transform:none}}
+  .asai-msg.past{opacity:.45;transform:scale(.985)}
+  .asai-body:hover .asai-msg.past{opacity:1;transform:none}
   @keyframes asaiRise{to{opacity:1;transform:none}}
   .asai-msg.bot{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.14);
     align-self:flex-start;border-bottom-left-radius:5px;color:#fff}
-  .asai-msg.me{background:#FF5A1F;color:#fff;align-self:flex-end;border-bottom-right-radius:5px;font-weight:600}
+  .asai-msg.me{background:#E26220;color:#fff;align-self:flex-end;border-bottom-right-radius:5px;font-weight:600}
   .asai-msg b{color:#fff;font-weight:800}
-  .asai-msg a{color:#FFB694;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .asai-msg a{color:#FFB489;font-weight:700;text-decoration:underline;text-underline-offset:2px}
   .asai-msg a:hover{color:#fff}
   .asai-msg .rows{margin-top:8px;display:flex;flex-direction:column;gap:5px}
   .asai-msg .r{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;
@@ -96,20 +101,23 @@
   @keyframes asaiBob{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
 
   .asai-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 15px 11px;flex:0 0 auto}
-  .asai-chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;
-    font-family:inherit;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:100px;cursor:pointer;
+  .asai-chip{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.18);color:#fff;font-family:inherit;font-size:12.5px;font-weight:700;
+    padding:9px 14px;border-radius:100px;cursor:pointer;letter-spacing:-.005em;
+    box-shadow:0 1px 0 rgba(255,255,255,.06) inset;
     transition:all .2s cubic-bezier(.22,1,.36,1);opacity:0;animation:asaiRise .34s cubic-bezier(.22,1,.36,1) forwards}
-  .asai-chip:hover{background:#FF5A1F;border-color:#FF5A1F;transform:translateY(-2px)}
-  .asai-chip.go{background:rgba(255,90,31,.16);border-color:rgba(255,90,31,.5);color:#FFB694}
-  .asai-chip.go:hover{background:#FF5A1F;color:#fff}
+  .asai-chip:hover{background:#E26220;border-color:#E26220;transform:translateY(-2px);
+    box-shadow:0 6px 16px rgba(226,98,32,.35)}
+  .asai-chip.go{background:linear-gradient(180deg,#E26220,#C9531A);border-color:#E26220;color:#fff}
+  .asai-chip.go:hover{background:#F06E28;border-color:#F06E28}
 
   .asai-foot{border-top:1px solid rgba(255,255,255,.12);padding:10px 11px 12px;display:flex;gap:8px;
     align-items:center;flex:0 0 auto}
   .asai-foot input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);
     border-radius:100px;padding:11px 15px;color:#fff;font-family:inherit;font-size:14px;font-weight:600}
   .asai-foot input::placeholder{color:rgba(255,255,255,.42);font-weight:400}
-  .asai-foot input:focus{outline:none;border-color:#FF5A1F;box-shadow:0 0 0 3px rgba(255,90,31,.22)}
-  .asai-send{width:40px;height:40px;flex:0 0 auto;border-radius:50%;background:#FF5A1F;border:none;cursor:pointer;
+  .asai-foot input:focus{outline:none;border-color:#E26220;box-shadow:0 0 0 3px rgba(226,98,32,.22)}
+  .asai-send{width:40px;height:40px;flex:0 0 auto;border-radius:50%;background:#E26220;border:none;cursor:pointer;
     color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;transition:transform .2s ease}
   .asai-send:hover{transform:scale(1.07)}
 
@@ -117,7 +125,7 @@
   .wa-float,a.wa{display:none!important}
 
   @media(max-width:480px){
-    .asai.open{right:10px;left:10px;bottom:10px;width:auto;height:min(74vh,540px)}
+    .asai.open{right:10px;left:10px;bottom:10px;width:auto;height:min(66vh,440px)}
     .asai-dock{right:14px;bottom:14px}
   }`;
 
@@ -147,15 +155,39 @@
     var lead={}, asked=0, step=null, transcript=[];
 
     function scroll(){ body.scrollTop=body.scrollHeight; }
+    /* wrap each word so it can arrive on its own - tags and links survive intact */
+    function words(el){
+      var i=0;
+      (function walk(n){
+        Array.prototype.slice.call(n.childNodes).forEach(function(node){
+          if(node.nodeType===3){
+            if(!node.nodeValue.trim()) return;
+            var frag=document.createDocumentFragment();
+            node.nodeValue.split(/(\s+)/).forEach(function(p){
+              if(!p.trim()){ frag.appendChild(document.createTextNode(p)); return; }
+              var sp=document.createElement('span'); sp.className='w'; sp.textContent=p;
+              sp.style.animationDelay=(i++*20)+'ms'; frag.appendChild(sp);
+            });
+            n.replaceChild(frag,node);
+          } else if(node.nodeType===1 && node.tagName!=='BR'){ walk(node); }
+        });
+      })(el);
+    }
+    /* older turns step back so the newest one reads first */
+    function recede(){
+      var m=body.querySelectorAll('.asai-msg');
+      for(var i=0;i<m.length;i++) m[i].classList.toggle('past', i < m.length-2);
+    }
     function me(t){ var d=document.createElement('div'); d.className='asai-msg me'; d.textContent=t;
-      body.appendChild(d); transcript.push('Them: '+t); scroll(); }
+      body.appendChild(d); transcript.push('Them: '+t); recede(); scroll(); }
     function bot(html,cb){
       var t=document.createElement('div'); t.className='asai-typing'; t.innerHTML='<i></i><i></i><i></i>';
       body.appendChild(t); scroll(); panel.classList.add('think');
       setTimeout(function(){
         panel.classList.remove('think'); t.remove();
         var d=document.createElement('div'); d.className='asai-msg bot'; d.innerHTML=html;
-        body.appendChild(d); transcript.push('ASAI: '+d.textContent); scroll(); if(cb)cb();
+        body.appendChild(d); transcript.push('ASAI: '+d.textContent);
+        words(d); recede(); scroll(); if(cb)cb();
       },430);
     }
     function setChips(list){
@@ -169,38 +201,38 @@
       });
     }
 
-    var HOME=[{t:'Prices',k:'cost'},{t:'Free website review',k:'audit',go:1},{t:'What you build',k:'build'},
-              {t:'How long?',k:'time'},{t:'Help me decide',k:'decide'},{t:'Talk to a human',k:'human'}];
+    var HOME=[{t:'Pricing',k:'cost'},{t:'Free website review',k:'audit'},{t:'What we do',k:'build'},
+              {t:'See our work',k:'work'},{t:'Delivery time',k:'time'},{t:'Talk to us',k:'human'}];
     var BACK={t:'Back',k:'home'};
 
     var A={
       cost:{say:'Websites, all in:<div class="rows"><div class="r"><span>2–5 pages</span><b>₹5,000–7,000</b></div><div class="r"><span>6–10 pages</span><b>₹15,000–22,000</b></div><div class="r"><span>10+ or store</span><b>₹30,000–40,000</b></div></div><span class="note">Store, payments and bookings are extra.</span>',
-        chips:[{t:'My exact price',k:'calc',go:1},{t:'What changes it?',k:'costwhy'},{t:'How do I pay?',k:'pay'},BACK]},
-      costwhy:{say:'Page count, features, design depth, and speed. Rush delivery adds 20%.',
-        chips:[{t:'My exact price',k:'calc',go:1},{t:'Talk to a human',k:'human'},BACK]},
+        chips:[{t:'Get my price',k:'calc',go:1},{t:'What affects price',k:'costwhy'},{t:'Payment',k:'pay'},BACK]},
+      costwhy:{say:'Page count, features, design depth and speed. Rush adds 20%.',
+        chips:[{t:'Get my price',k:'calc',go:1},{t:'Talk to us',k:'human'},BACK]},
       time:{say:'First working build in <b>24 hours</b>.<div class="rows"><div class="r"><span>2–5 pages</span><b>~3 days</b></div><div class="r"><span>6–10 pages</span><b>5–7 days</b></div><div class="r"><span>10+ pages</span><b>1–2 weeks</b></div></div>',
-        chips:[{t:'Start a project',k:'lead',go:1},{t:'What do you need?',k:'need'},BACK]},
-      need:{say:'What your business does, any logo or photos you have, and a site or two you like. No content yet is fine — we write a first draft for you to correct.',
+        chips:[{t:'Start a project',k:'lead',go:1},{t:'What you need from me',k:'need'},BACK]},
+      need:{say:'What your business does, any logo or photos, and a site you like. No content yet is fine — we draft it for you.',
         chips:[{t:'Start a project',k:'lead',go:1},BACK]},
       build:{say:'<b>Websites</b> — custom-coded business sites.<br><b>Shopify stores</b> — full store, cart and checkout.<br><b>Automation</b> — removes repetitive manual work.<br><b>SEO &amp; AI search</b> — getting found on Google and in AI answers.<br><b>Software</b> — our own products, like the AI.Reply Chrome extension.',
         chips:[{t:'See our work',k:'work'},{t:'Shopify stores',k:'shopify'},{t:'Automation',k:'auto'},{t:'SEO',k:'seo'},BACK]},
-      auto:{say:'Anything repetitive — follow-ups, invoicing, moving data between apps, reminders. Most businesses get back <b>5–20 hours a month</b>.',
-        chips:[{t:'What is it costing me?',k:'autocalc',go:1},{t:'Get a quote',k:'lead',go:1},BACK]},
-      seo:{say:'Technical work so Google can read and trust the site, plus pages that answer what people actually search. We cover AI search too.',
-        chips:[{t:'Check my site free',k:'audit',go:1},{t:'Get a quote',k:'lead',go:1},BACK]},
+      auto:{say:'Follow-ups, invoicing, moving data between apps, reminders. Most businesses get back <b>5–20 hours a month</b>.',
+        chips:[{t:'What it costs me',k:'autocalc',go:1},{t:'Get a quote',k:'lead',go:1},BACK]},
+      seo:{say:'Technical fixes so Google trusts the site, plus pages that answer real searches. AI search included.',
+        chips:[{t:'Free website review',k:'audit',go:1},{t:'Get a quote',k:'lead',go:1},BACK]},
       work:{say:'All live — open any of them:<br><br><a href="https://labelsaniyasharma.com/" target="_blank" rel="noopener">Label Saniya Sharma</a> — fashion store<br><a href="https://bloomsheaven.com/" target="_blank" rel="noopener">Blooms Heaven</a> — flowers &amp; gifting<br><a href="https://cactinest.com/" target="_blank" rel="noopener">Cactinest</a> — plant store<br><a href="https://whiterabbitmoscow.ru/" target="_blank" rel="noopener">White Rabbit, Moscow</a> — restaurant<br><a href="https://aireply-website.pages.dev/" target="_blank" rel="noopener">AI.Reply</a> — our own product',
         chips:[{t:'Get a quote',k:'lead',go:1},{t:'Prices',k:'cost'},BACK]},
       shopify:{say:'We build Shopify stores end to end — theme and branding, products, cart, checkout and payments. You manage the shop yourself afterwards.<br><br>Live: <a href="https://labelsaniyasharma.com/" target="_blank" rel="noopener">Label Saniya Sharma</a>, <a href="https://bloomsheaven.com/" target="_blank" rel="noopener">Blooms Heaven</a>, <a href="https://cactinest.com/" target="_blank" rel="noopener">Cactinest</a>.<br><br>Usually <b>₹15,000–22,000</b> depending on catalogue size.',
-        chips:[{t:'My exact price',k:'calc',go:1},{t:'Get a quote',k:'lead',go:1},BACK]},
+        chips:[{t:'Get my price',k:'calc',go:1},{t:'Get a quote',k:'lead',go:1},BACK]},
       decide:{say:'Where are you now?',
-        chips:[{t:'No website yet',k:'d1'},{t:'Have one, no enquiries',k:'d2'},{t:'Too much manual work',k:'d3'},{t:'Not sure',k:'human'}]},
+        chips:[{t:'No website yet',k:'d1'},{t:'Site gets no enquiries',k:'d2'},{t:'Too much manual work',k:'d3'},{t:'Not sure yet',k:'human'}]},
       d1:{say:'Start small. A <b>2–5 page site at ₹5,000–7,000</b> covers most businesses, and you can add pages later without rebuilding.',
-        chips:[{t:'My exact price',k:'calc',go:1},{t:'Start a project',k:'lead',go:1},BACK]},
+        chips:[{t:'Get my price',k:'calc',go:1},{t:'Start a project',k:'lead',go:1},BACK]},
       d2:{say:'Then something between visitor and enquiry is leaking. Our free scorecard tells you exactly what — no charge, no obligation.',
-        chips:[{t:'Get my scorecard',k:'audit',go:1},{t:'Talk to a human',k:'human'},BACK]},
+        chips:[{t:'Free website review',k:'audit',go:1},{t:'Talk to us',k:'human'},BACK]},
       d3:{say:'Then automation matters more than a redesign. The calculator shows what those jobs cost you a year.',
         chips:[{t:'Show me',k:'autocalc',go:1},{t:'Get a quote',k:'lead',go:1},BACK]},
-      pay:{say:'Razorpay — UPI, card or netbanking, invoice straight away. On full payment the code, files and accounts are <b>yours</b>. No lock-in.',
+      pay:{say:'Razorpay — UPI, card or netbanking. Invoice straight away. On full payment everything is <b>yours</b>. No lock-in.',
         chips:[{t:'See pricing',k:'pricing',go:1},{t:'Start a project',k:'lead',go:1},BACK]},
       own:{say:'Yes, completely. Code, design files, domain and accounts all in your name on full payment.',
         chips:[{t:'Start a project',k:'lead',go:1},BACK]},
@@ -301,7 +333,7 @@
     function open(){
       dock.classList.add('hide'); panel.classList.add('open'); ev('chatbot_open');
       if(!started){ started=true; setTimeout(function(){
-        bot('Hi — ask me about prices, timelines, or anything else. I\'ll hand you to a human whenever you want.',
+        bot('Hi. Ask about pricing, timelines or anything else — a human takes over whenever you want.',
           function(){ setChips(HOME); }); },320); }
     }
     function close(){ panel.classList.remove('open'); dock.classList.remove('hide'); }
