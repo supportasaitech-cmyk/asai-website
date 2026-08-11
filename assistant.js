@@ -341,6 +341,12 @@
     panel.querySelector('.asai-x').onclick=close;
     document.addEventListener('keydown',function(e){
       if(e.key==='Escape'&&panel.classList.contains('open')) close(); });
+    /* tap anywhere off the panel to minimise — the usual way people expect to dismiss it */
+    document.addEventListener('pointerdown',function(e){
+      if(!panel.classList.contains('open')) return;
+      if(panel.contains(e.target)||dock.contains(e.target)) return;
+      close();
+    },true);
   }
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount);
