@@ -28,7 +28,9 @@
 
   /* the panel starts as the capsule and grows into itself */
   .asai{position:fixed;right:22px;bottom:22px;z-index:401;width:168px;height:50px;border-radius:100px;
-    background:#14120F;color:#fff;overflow:hidden;opacity:0;pointer-events:none;
+    background:rgba(20,18,15,.62);backdrop-filter:blur(26px) saturate(150%);
+    -webkit-backdrop-filter:blur(26px) saturate(150%);
+    color:#fff;overflow:hidden;opacity:0;pointer-events:none;
     font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.5;
     box-shadow:0 14px 34px rgba(20,18,15,.24);
     transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),
@@ -41,24 +43,30 @@
 
   /* light travelling round the border, faster while thinking */
   .asai-ring{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0;
-    opacity:0;transition:opacity .4s ease .28s}
+    padding:1.5px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;opacity:0;transition:opacity .4s ease .28s}
   .asai.open .asai-ring{opacity:1}
   .asai-ring:before{content:'';position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;
     transform:translate(-50%,-50%);
     background:conic-gradient(transparent 0 72%,rgba(255,90,31,.30) 83%,#FF7A45 92%,transparent 100%);
     animation:asaiSpin 6s linear infinite}
-  .asai-ring:after{content:'';position:absolute;inset:1.5px;border-radius:21px;background:#14120F}
   @keyframes asaiSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
   .asai.think .asai-ring:before{animation-duration:1.1s}
 
-  .asai-head{display:flex;align-items:center;gap:11px;padding:15px 14px 13px;flex:0 0 auto;
+  .asai-head{display:flex;align-items:center;gap:9px;padding:15px 14px 13px;flex:0 0 auto;
     border-bottom:1px solid rgba(255,255,255,.12)}
   .asai-head img{height:18px;width:auto;flex:0 0 auto}
   .asai-head .st{flex:1;min-width:0;font-size:11.5px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:5px}
   .asai-head .st i{width:6px;height:6px;border-radius:50%;background:#4ade80;flex:0 0 auto}
-  .asai-x{background:transparent;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:19px;
+  .asai-x,.asai-b{background:transparent;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:19px;
     width:28px;height:28px;border-radius:8px;line-height:1;flex:0 0 auto;transition:all .2s ease}
+  .asai-b{display:none;font-size:17px}
+  .asai.deep .asai-b{display:block}
+  .asai-b:hover{background:rgba(255,255,255,.1);color:#fff}
   .asai-x:hover{background:rgba(255,255,255,.1);color:#fff}
+  /* never let a long chip list push the input off a small screen */
+  @media(max-height:700px),(max-width:480px){.asai-chips{max-height:124px;overflow-y:auto}}
 
   .asai-body{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px;
     scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
@@ -68,10 +76,12 @@
   .asai-msg{max-width:88%;font-size:14.5px;padding:11px 13px;border-radius:14px;
     opacity:0;transform:translateY(6px);animation:asaiRise .4s cubic-bezier(.22,1,.36,1) forwards}
   @keyframes asaiRise{to{opacity:1;transform:none}}
-  .asai-msg.bot{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+  .asai-msg.bot{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.14);
     align-self:flex-start;border-bottom-left-radius:5px;color:#fff}
   .asai-msg.me{background:#FF5A1F;color:#fff;align-self:flex-end;border-bottom-right-radius:5px;font-weight:600}
   .asai-msg b{color:#fff;font-weight:800}
+  .asai-msg a{color:#FFB694;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .asai-msg a:hover{color:#fff}
   .asai-msg .rows{margin-top:8px;display:flex;flex-direction:column;gap:5px}
   .asai-msg .r{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;
     color:rgba(255,255,255,.7);border-bottom:1px dashed rgba(255,255,255,.13);padding-bottom:5px}
@@ -124,7 +134,8 @@
     var panel=document.createElement('div'); panel.className='asai'; panel.setAttribute('role','dialog');
     panel.setAttribute('aria-label','ASAI Assistant');
     panel.innerHTML='<div class="asai-ring"></div><div class="asai-in">'+
-      '<div class="asai-head"><img src="asai-logo-light.png" alt="ASAI Technology">'+
+      '<div class="asai-head"><button class="asai-b" type="button" aria-label="Back">←</button>'+
+      '<img src="asai-logo-light.png" alt="ASAI Technology">'+
       '<div class="st"><i></i>Online</div><button class="asai-x" type="button" aria-label="Close">×</button></div>'+
       '<div class="asai-body"></div><div class="asai-chips"></div>'+
       '<div class="asai-foot"><input placeholder="Type your question…" autocomplete="off">'+
@@ -158,8 +169,8 @@
       });
     }
 
-    var HOME=[{t:'Prices',k:'cost'},{t:'How long?',k:'time'},{t:'What you build',k:'build'},
-              {t:'Help me decide',k:'decide'},{t:'Talk to a human',k:'human'}];
+    var HOME=[{t:'Prices',k:'cost'},{t:'Free website review',k:'audit',go:1},{t:'What you build',k:'build'},
+              {t:'How long?',k:'time'},{t:'Help me decide',k:'decide'},{t:'Talk to a human',k:'human'}];
     var BACK={t:'Back',k:'home'};
 
     var A={
@@ -171,14 +182,16 @@
         chips:[{t:'Start a project',k:'lead',go:1},{t:'What do you need?',k:'need'},BACK]},
       need:{say:'What your business does, any logo or photos you have, and a site or two you like. No content yet is fine — we write a first draft for you to correct.',
         chips:[{t:'Start a project',k:'lead',go:1},BACK]},
-      build:{say:'<b>Websites</b> — custom-coded, fast.<br><b>Automation</b> — removes repetitive work.<br><b>SEO</b> — found on Google and in AI answers.<br><b>Tools</b> — like AI.Reply on the Chrome Store.',
-        chips:[{t:'Automation',k:'auto'},{t:'SEO',k:'seo'},{t:'Your work',k:'work'},BACK]},
+      build:{say:'<b>Websites</b> — custom-coded business sites.<br><b>Shopify stores</b> — full store, cart and checkout.<br><b>Automation</b> — removes repetitive manual work.<br><b>SEO &amp; AI search</b> — getting found on Google and in AI answers.<br><b>Software</b> — our own products, like the AI.Reply Chrome extension.',
+        chips:[{t:'See our work',k:'work'},{t:'Shopify stores',k:'shopify'},{t:'Automation',k:'auto'},{t:'SEO',k:'seo'},BACK]},
       auto:{say:'Anything repetitive — follow-ups, invoicing, moving data between apps, reminders. Most businesses get back <b>5–20 hours a month</b>.',
         chips:[{t:'What is it costing me?',k:'autocalc',go:1},{t:'Get a quote',k:'lead',go:1},BACK]},
       seo:{say:'Technical work so Google can read and trust the site, plus pages that answer what people actually search. We cover AI search too.',
         chips:[{t:'Check my site free',k:'audit',go:1},{t:'Get a quote',k:'lead',go:1},BACK]},
-      work:{say:'<b>AI.Reply</b> — our own Chrome extension, published and in daily use. Client sites shared on request.',
-        chips:[{t:'See AI.Reply',k:'ext',go:1},{t:'Start a project',k:'lead',go:1},BACK]},
+      work:{say:'All live — open any of them:<br><br><a href="https://labelsaniyasharma.com/" target="_blank" rel="noopener">Label Saniya Sharma</a> — fashion store<br><a href="https://bloomsheaven.com/" target="_blank" rel="noopener">Blooms Heaven</a> — flowers &amp; gifting<br><a href="https://cactinest.com/" target="_blank" rel="noopener">Cactinest</a> — plant store<br><a href="https://whiterabbitmoscow.ru/" target="_blank" rel="noopener">White Rabbit, Moscow</a> — restaurant<br><a href="https://aireply-website.pages.dev/" target="_blank" rel="noopener">AI.Reply</a> — our own product',
+        chips:[{t:'Get a quote',k:'lead',go:1},{t:'Prices',k:'cost'},BACK]},
+      shopify:{say:'We build Shopify stores end to end — theme and branding, products, cart, checkout and payments. You manage the shop yourself afterwards.<br><br>Live: <a href="https://labelsaniyasharma.com/" target="_blank" rel="noopener">Label Saniya Sharma</a>, <a href="https://bloomsheaven.com/" target="_blank" rel="noopener">Blooms Heaven</a>, <a href="https://cactinest.com/" target="_blank" rel="noopener">Cactinest</a>.<br><br>Usually <b>₹15,000–22,000</b> depending on catalogue size.',
+        chips:[{t:'My exact price',k:'calc',go:1},{t:'Get a quote',k:'lead',go:1},BACK]},
       decide:{say:'Where are you now?',
         chips:[{t:'No website yet',k:'d1'},{t:'Have one, no enquiries',k:'d2'},{t:'Too much manual work',k:'d3'},{t:'Not sure',k:'human'}]},
       d1:{say:'Start small. A <b>2–5 page site at ₹5,000–7,000</b> covers most businesses, and you can add pages later without rebuilding.',
@@ -211,6 +224,7 @@
       if(k==='lead') return leadFlow();
       var a=A[k]; if(!a) return fallback();
       asked++; ev('chatbot_topic',{topic:k});
+      panel.classList.toggle('deep', k!=='home');
       bot(a.say,function(){
         setChips(a.chips);
         if(asked===3) setTimeout(function(){
@@ -279,6 +293,7 @@
       var k=match(v); if(k) return go(k);
       fallback();
     }
+    panel.querySelector('.asai-b').onclick=function(){ go('home'); };
     panel.querySelector('.asai-send').onclick=submit;
     input.addEventListener('keydown',function(e){ if(e.key==='Enter') submit(); });
 
