@@ -56,6 +56,8 @@
     {"@type":"Question","name":"Do I own the website and the code?","acceptedAnswer":{"@type":"Answer","text":"Yes. On full payment, ownership of the final work transfers to you, including source code, design files and accounts. The domain and hosting are in your name. There is no lock-in and no ongoing fee required to keep the site running."}},
     {"@type":"Question","name":"Where is ASAI Technology based and who do they work with?","acceptedAnswer":{"@type":"Answer","text":"ASAI Technology is based in Noida, Uttar Pradesh, India, and serves clients across Delhi NCR and worldwide. Work is delivered remotely, so location is not a constraint."}},
     {"@type":"Question","name":"What does ASAI Technology do?","acceptedAnswer":{"@type":"Answer","text":"ASAI Technology builds custom websites, business process automation and growth systems. That includes hand-coded websites, technical SEO and AI-search visibility, automating repetitive manual work such as lead follow-up and invoicing, and browser extensions."}},
+    {"@type":"Question","name":"Do you build Shopify stores?","acceptedAnswer":{"@type":"Answer","text":"Yes. ASAI Technology builds and customises Shopify stores end to end — theme setup and branding, product catalogue, cart, checkout and payments. Live examples include Label Saniya Sharma, Blooms Heaven and Cactinest. After launch the owner can add products and manage the shop without a developer."}},
+    {"@type":"Question","name":"How much does a Shopify store cost to build?","acceptedAnswer":{"@type":"Answer","text":"A small Shopify store typically starts around Rs 15,000-22,000 depending on product count and design depth, with larger catalogues above that. Shopify's own subscription is billed separately by Shopify. Use the free website cost calculator for a range matched to your scope."}},
     {"@type":"Question","name":"Are the websites custom-built or made from templates?","acceptedAnswer":{"@type":"Answer","text":"Every site is hand-coded rather than assembled from a template or page builder. Custom code loads faster, ranks better in search, and has no platform lock-in or recurring subscription."}}
   ]
 }
@@ -268,6 +270,9 @@
   .wmeta .plink{display:inline-block;margin-top:22px;align-self:flex-start;font-size:14.5px;font-weight:800;
     color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:2px;transition:color .2s ease}
   .wmeta .plink:hover{color:var(--accent-deep)}
+  /* shopify stores — same card, three across */
+  .stores{margin-top:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;align-items:stretch}
   .shot{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);
     margin:20px 0 4px;background:var(--tint)}
   .wmeta .shot{margin:0 0 22px;aspect-ratio:16/9;object-fit:cover;object-position:top center}
@@ -520,23 +525,9 @@
   <div class="wrap">
     <span class="sec-tag eyebrow rv">Client work</span>
     <h2 class="rv">Websites we have built.</h2>
-    <p class="sec-lead rv">Real sites, live right now. Open them and see for yourself.</p>
+    <p class="sec-lead rv">Custom-coded websites, live right now. Open them and see for yourself.</p>
 
     <div class="work rv">
-      <div class="wmeta">
-        <img class="shot" src="label-saniya-sharma.jpg" alt="Label Saniya Sharma online store" loading="lazy" width="825" height="482">
-        <span class="badge live">● Live</span>
-        <h3>Label Saniya Sharma</h3>
-        <p class="wkind">Fashion label · online store</p>
-        <p>A complete storefront for a womenswear label — product catalogue, cart and checkout, mobile-first layout and brand styling throughout. Built and customised end to end on Shopify, so the owner can add products and run the shop without a developer.</p>
-        <ul class="wlist">
-          <li>Full store build and brand styling</li>
-          <li>Product catalogue with cart and checkout</li>
-          <li>Mobile-first, built for phone traffic</li>
-          <li>Owner-managed — no developer needed to update it</li>
-        </ul>
-        <a class="plink" href="https://labelsaniyasharma.com/" target="_blank" rel="noopener">Visit the live store ↗</a>
-      </div>
       <div class="wmeta">
         <img class="shot" src="white-rabbit.jpg" alt="White Rabbit Moscow restaurant website" loading="lazy" width="1000" height="439">
         <span class="badge live">● Live</span>
@@ -553,6 +544,58 @@
     </div>
   </div>
 </section>
+
+<!-- Shopify stores. Kept separate because "Shopify developer" is what people search for. -->
+<section id="stores">
+  <div class="wrap">
+    <span class="sec-tag eyebrow rv">Shopify stores</span>
+    <h2 class="rv">Online stores we have built.</h2>
+    <p class="sec-lead rv">Shopify stores built and customised end to end — products, cart, checkout and payments. You run the shop yourself afterwards, no developer needed.</p>
+
+    <div class="stores rv">
+      <div class="wmeta">
+        <img class="shot" src="label-saniya-sharma.jpg" alt="Label Saniya Sharma online store" loading="lazy" width="825" height="482">
+        <span class="badge live">● Live</span>
+        <h3>Label Saniya Sharma</h3>
+        <p class="wkind">Fashion label · online store</p>
+        <p>A complete storefront for a womenswear label — product catalogue, cart and checkout, mobile-first layout and brand styling throughout. Built and customised end to end on Shopify, so the owner can add products and run the shop without a developer.</p>
+        <ul class="wlist">
+          <li>Full store build and brand styling</li>
+          <li>Cart, checkout and payments</li>
+          <li>Owner-managed catalogue</li>
+        </ul>
+        <a class="plink" href="https://labelsaniyasharma.com/" target="_blank" rel="noopener">Visit the live store ↗</a>
+      </div>
+      <div class="wmeta">
+        <img class="shot" src="bloomsheaven.jpg" alt="Blooms Heaven online flower store" loading="lazy" width="957" height="406">
+        <span class="badge live">● Live</span>
+        <h3>Blooms Heaven</h3>
+        <p class="wkind">Flowers &amp; gifting · online store</p>
+        <p>A flower and gifting store built for fast browsing and simple ordering, with the catalogue set up so new products go live in minutes.</p>
+        <ul class="wlist">
+          <li>Full Shopify store build</li>
+          <li>Product catalogue and checkout</li>
+          <li>Mobile-first ordering</li>
+        </ul>
+        <a class="plink" href="https://bloomsheaven.com/" target="_blank" rel="noopener">Visit the live store ↗</a>
+      </div>
+      <div class="wmeta">
+        <img class="shot" src="cactinest.jpg" alt="Cactinest online plant store" loading="lazy" width="466" height="558">
+        <span class="badge live">● Live</span>
+        <h3>Cactinest</h3>
+        <p class="wkind">Plants &amp; nursery · online store</p>
+        <p>A plant store where the products carry the design — clean layout, clear pricing, and a checkout that gets out of the way.</p>
+        <ul class="wlist">
+          <li>Full Shopify store build</li>
+          <li>Product catalogue and checkout</li>
+          <li>Mobile-first ordering</li>
+        </ul>
+        <a class="plink" href="https://cactinest.com/" target="_blank" rel="noopener">Visit the live store ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <div class="connector"><div class="rail"><span class="node"></span></div></div>
 
