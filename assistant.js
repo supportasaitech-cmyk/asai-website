@@ -26,30 +26,34 @@
   @keyframes asaiPing{0%{box-shadow:0 0 0 0 rgba(226,98,32,.55)}70%{box-shadow:0 0 0 11px rgba(226,98,32,0)}
     100%{box-shadow:0 0 0 0 rgba(226,98,32,0)}}
 
-  /* the panel starts as the capsule and grows into itself */
-  .asai{position:fixed;right:22px;bottom:22px;z-index:401;width:168px;height:50px;border-radius:100px;
+  /* Laid out at full size from the start and revealed with clip-path.
+     Animating width/height re-ran layout every frame, which is what made the
+     first open stutter. clip-path costs no layout at all. */
+  .asai{position:fixed;right:22px;bottom:22px;z-index:401;
+    width:370px;height:442px;max-width:calc(100vw - 32px);max-height:calc(100vh - 44px);
+    border-radius:22px;
     background:linear-gradient(168deg,#1D1A16 0%,#14120F 55%,#100E0C 100%);
-    color:#fff;overflow:hidden;opacity:0;pointer-events:none;
+    color:#fff;overflow:hidden;opacity:0;pointer-events:none;contain:layout paint;
     font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.5;
-    box-shadow:0 14px 34px rgba(20,18,15,.24);
-    transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),
-      border-radius .5s cubic-bezier(.22,1,.36,1),opacity .18s ease,box-shadow .5s ease}
-  .asai.open{width:370px;height:442px;max-width:calc(100vw - 32px);max-height:calc(100vh - 44px);
-    border-radius:22px;opacity:1;pointer-events:auto;box-shadow:0 30px 80px rgba(20,18,15,.42)}
+    filter:drop-shadow(0 18px 38px rgba(20,18,15,.34));
+    clip-path:inset(calc(100% - 50px) 0 0 calc(100% - 168px) round 26px);
+    transition:clip-path .42s cubic-bezier(.22,1,.36,1),opacity .16s ease;
+    will-change:clip-path}
+  .asai.open{opacity:1;pointer-events:auto;clip-path:inset(0 0 0 0 round 22px)}
   .asai-in{position:absolute;inset:0;display:flex;flex-direction:column;z-index:1;
-    opacity:0;transition:opacity .28s ease .22s}
+    opacity:0;transition:opacity .22s ease .1s}
   .asai.open .asai-in{opacity:1}
 
   /* light travelling round the border, faster while thinking */
   .asai-ring{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0;
     padding:1.8px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
     -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-    mask-composite:exclude;opacity:0;transition:opacity .4s ease .28s}
+    mask-composite:exclude;opacity:0;transition:opacity .35s ease .16s}
   .asai.open .asai-ring{opacity:1}
-  .asai-ring:before{content:'';position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;
+  .asai-ring:before{content:'';position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;
     transform:translate(-50%,-50%);
     background:conic-gradient(transparent 0 68%,rgba(226,98,32,.42) 80%,#FF9A5E 92%,transparent 100%);
-    animation:asaiSpin 6s linear infinite}
+    will-change:transform;animation:asaiSpin 6s linear infinite}
   @keyframes asaiSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
   .asai.think .asai-ring:before{animation-duration:1.1s}
 
@@ -125,7 +129,7 @@
   .wa-float,a.wa{display:none!important}
 
   @media(max-width:480px){
-    .asai.open{right:10px;left:10px;bottom:10px;width:auto;height:min(66vh,440px)}
+    .asai{right:10px;left:10px;bottom:10px;width:auto;height:min(66vh,440px)}
     .asai-dock{right:14px;bottom:14px}
   }`;
 
@@ -188,7 +192,7 @@
         var d=document.createElement('div'); d.className='asai-msg bot'; d.innerHTML=html;
         body.appendChild(d); transcript.push('ASAI: '+d.textContent);
         words(d); recede(); scroll(); if(cb)cb();
-      },430);
+      },360);
     }
     function setChips(list){
       chips.innerHTML='';
@@ -334,7 +338,7 @@
       dock.classList.add('hide'); panel.classList.add('open'); ev('chatbot_open');
       if(!started){ started=true; setTimeout(function(){
         bot('Hi. Ask about pricing, timelines or anything else — a human takes over whenever you want.',
-          function(){ setChips(HOME); }); },320); }
+          function(){ setChips(HOME); }); },140); }
     }
     function close(){ panel.classList.remove('open'); dock.classList.remove('hide'); }
     dock.querySelector('.asai-ask').onclick=open;
