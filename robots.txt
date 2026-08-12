@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /pay.html
 Disallow: /invoice.html
+Disallow: /studio.html
 
 Sitemap: https://asaitechnology.com/sitemap.xml
