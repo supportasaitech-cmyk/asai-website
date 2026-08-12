@@ -424,8 +424,8 @@
       </div>
 
       <div style="margin-top:14px">
-        <label class="fl" for="process">Your process <span style="font-weight:600;opacity:.5">(optional)</span></label>
-        <div class="fb"><textarea id="process" name="process" rows="2" placeholder="I need a website for my clinic that takes bookings..."></textarea></div>
+        <label class="fl" for="process" id="processLabel">What kind of website <span style="font-weight:600;opacity:.5">(optional)</span></label>
+        <div class="fb"><textarea id="process" name="process" rows="2" placeholder="5-page site for my clinic, with online booking and payments..."></textarea></div>
       </div>
 
       <button class="submit" type="submit" id="submitBtn">Build My Website</button>
@@ -754,16 +754,20 @@
   (function(){
     var MAP={
       Website:{ text:'Design, build, hosting, SEO setup, payments — live in 24 hours.',
-        ph:'I need a website for my clinic that takes bookings...', btn:'Build My Website' },
+        lab:'What kind of website',
+        ph:'5-page site for my clinic, with online booking and payments...', btn:'Build My Website' },
       Automation:{ text:'Workflows, Chrome extensions, AI agents, internal tools — set once, runs forever.',
+        lab:'Your process',
         ph:'I spend 2 hours every morning making the same report...', btn:'Automate My Process' },
       Growth:{ text:'SEO, GEO for AI search, social content, analytics — more enquiries every month.',
-        ph:'I want more customers finding me on Google...', btn:'Grow My Business' }
+        lab:'What you need',
+        ph:'I want SEO and AI-search (GEO) setup for my website...', btn:'Grow My Business' }
     };
     var pills=[].slice.call(document.querySelectorAll('.pill')),
         txt=document.getElementById('pillText'),
         field=document.getElementById('svcField'),
         area=document.getElementById('process'),
+        lab=document.getElementById('processLabel'),
         btn=document.getElementById('submitBtn');
     pills.forEach(function(p){
       p.addEventListener('click',function(){
@@ -772,6 +776,8 @@
         if(!m) return;
         txt.textContent=m.text; field.value=p.dataset.svc;
         area.placeholder=m.ph; btn.textContent=m.btn;
+        /* the label has to follow the service too, or it contradicts the placeholder */
+        if(lab) lab.innerHTML=m.lab+' <span style="font-weight:600;opacity:.5">(optional)</span>';
       });
     });
   })();
