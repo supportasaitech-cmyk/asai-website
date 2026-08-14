@@ -6,7 +6,7 @@
   if(window.__asaiAssistant) return; window.__asaiAssistant=1;
 
   var LEAD_EMAIL='support.asaitech@gmail.com';
-  var SHEET_URL='';            /* set once the Google Sheet endpoint exists */
+  var SHEET_URL='https://script.google.com/macros/s/AKfycbxXPmry249CUAL1AfcckIN_yh_VUmLJMrEo52d8yDAjHbLzDSbskZekaPLQxHGGZ4RZ/exec';
   var WA='919816689339';
 
   var CSS=`
@@ -353,6 +353,53 @@
     },true);
   }
 
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount);
-  else mount();
+  /* ---------------------------------------------------------------------
+     Every FormSubmit form on the site also drops a copy of the lead into the
+     Google Sheet, so email and sheet never disagree. A normal form POST
+     navigates away immediately, so this uses sendBeacon — it is queued by the
+     browser and delivered even after the page is gone. */
+  var SOURCES={'/website-cost-calculator':'Cost calculator',
+               '/automation-savings-calculator':'Automation calculator',
+               '/free-website-audit':'Scorecard'};
+
+  function sheetPost(o){
+    if(!SHEET_URL) return;
+    var body=JSON.stringify(o);
+    try{
+      var blob=new Blob([body],{type:'text/plain;charset=UTF-8'});
+      if(navigator.sendBeacon&&navigator.sendBeacon(SHEET_URL,blob)) return;
+    }catch(err){}
+    fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,
+      headers:{'Content-Type':'text/plain'},body:body}).catch(function(){});
+  }
+
+  function captureForms(){
+    if(!SHEET_URL) return;
+    var path=location.pathname.replace(/\.html$/,'').replace(/\/+$/,'');
+    var src=SOURCES[path]||'Website form';
+    Array.prototype.forEach.call(
+      document.querySelectorAll('form[action*="formsubmit.co"]'),function(f){
+        f.addEventListener('submit',function(){
+          var v={};
+          new FormData(f).forEach(function(val,k){ if(k.charAt(0)!=='_') v[k]=val; });
+          var num=v.whatsapp||v.phone||'', cc=v.country_code||'';
+          /* the extras differ per page — carry them so the sheet keeps the context */
+          var extra=[];
+          ['service','estimate','website','their_numbers'].forEach(function(k){
+            if(v[k]) extra.push(k.replace(/_/g,' ')+': '+v[k]); });
+          sheetPost({
+            Source:src,
+            Name:v.name||'',
+            Contact:(num&&cc?cc+' ':'')+num,
+            Requirement:[v.process||v.message||'',extra.join(' | ')]
+                          .filter(Boolean).join(' — '),
+            Page:location.pathname
+          });
+        });
+      });
+  }
+
+  function start(){ mount(); captureForms(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start);
+  else start();
 })();
