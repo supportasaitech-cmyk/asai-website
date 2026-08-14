@@ -113,6 +113,14 @@
   .fb ::placeholder{color:var(--ink-3);font-weight:400;font-style:italic}
   .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(max-width:560px){.frow{grid-template-columns:1fr}}
+  /* country code sits beside the number, matching the other lead forms */
+  .pwrap{display:flex;gap:8px}
+  .pwrap .fb{flex:1 1 auto;min-width:0}
+  .ccode{flex:0 0 auto;border:1.5px solid var(--line-2);border-radius:13px;background:var(--tint);
+    color:var(--ink);font-family:'Manrope',sans-serif;font-size:15px;font-weight:700;
+    padding:12px 8px;cursor:pointer;transition:all .25s ease}
+  .ccode:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px var(--accent-soft)}
+  .ccode option{color:#111}
   .send{width:100%;margin-top:16px;padding:16px;border:none;border-radius:13px;cursor:pointer;background:var(--ink);
     color:#fff;font-family:'Manrope',sans-serif;font-size:15.5px;font-weight:800;transition:all .25s var(--ease)}
   .send:hover{background:var(--accent);transform:translateY(-2px)}
@@ -236,7 +244,9 @@
       <input type="hidden" name="estimate" id="estField" value="">
       <div class="frow">
         <div><label class="fl" for="nm">Your name</label><div class="fb"><input id="nm" name="name" type="text" placeholder="Full name" required></div></div>
-        <div><label class="fl" for="wa">WhatsApp / phone</label><div class="fb"><input id="wa" name="whatsapp" type="tel" placeholder="+91 98765 43210" required></div></div>
+        <div><label class="fl" for="wa">WhatsApp / phone</label>
+          <div class="pwrap"><select class="ccode" name="country_code" aria-label="Country code"></select>
+          <div class="fb"><input id="wa" name="whatsapp" type="tel" placeholder="98765 43210" required></div></div></div>
       </div>
       <button class="send" type="submit">Send me the exact quote</button>
       <a class="orwa" id="waQuote" href="#" target="_blank" rel="noopener">Send it on WhatsApp instead ↗</a>
@@ -379,6 +389,30 @@
       +'<p style="color:var(--ink-2);max-width:38ch;margin:0 auto">We\'ll confirm your exact price and timeline today — usually within a couple of hours.</p></div>';
     lb.scrollIntoView({block:'center'});
   }
+
+  /* country code list, pre-picked from the visitor's timezone — same set the
+     other lead forms use, so a number arrives in one shape wherever it came from */
+  (function(){
+    var sel=document.querySelector('select.ccode'); if(!sel) return;
+    var codes=[["+1","US"],["+44","UK"],["+91","IN"],["+61","AU"],["+971","AE"],["+65","SG"],
+      ["+49","DE"],["+33","FR"],["+64","NZ"],["+27","ZA"],["+353","IE"],["+31","NL"],
+      ["+92","PK"],["+880","BD"],["+94","LK"],["+977","NP"],["+81","JP"],["+34","ES"]];
+    var guess='+1';
+    try{
+      var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+      var m={"Asia/Kolkata":"+91","Asia/Calcutta":"+91","Europe/London":"+44","America/":"+1",
+        "Australia/":"+61","Asia/Dubai":"+971","Asia/Singapore":"+65","Europe/Dublin":"+353",
+        "Pacific/Auckland":"+64","Africa/Johannesburg":"+27","Asia/Tokyo":"+81"};
+      var hit=false;
+      for(var k in m){ if(tz.indexOf(k)===0){ guess=m[k]; hit=true; break; } }
+      if(!hit){ var loc=(navigator.language||'').toUpperCase();
+        if(/-GB$/.test(loc))guess='+44'; else if(/-IN$/.test(loc))guess='+91';
+        else if(/-AU$/.test(loc))guess='+61'; }
+    }catch(e){}
+    codes.forEach(function(c){ var o=document.createElement('option');
+      o.value=c[0]; o.textContent=c[1]+' '+c[0]; sel.appendChild(o); });
+    sel.value=guess;
+  })();
 
   /* reveal only the visitor's currency in the reference table */
   document.querySelectorAll(st.cur==='INR' ? '.cUSD' : '.cINR').forEach(function(el){ el.remove(); });
