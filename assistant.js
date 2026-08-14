@@ -280,8 +280,7 @@
       fetch('https://formsubmit.co/ajax/'+LEAD_EMAIL,{method:'POST',
         headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify(p)}).catch(function(){});
-      if(SHEET_URL) fetch(SHEET_URL,{method:'POST',mode:'no-cors',
-        headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)}).catch(function(){});
+      sheetPost(p);   /* escapes values Sheets would otherwise read as formulas */
       ev('generate_lead',{method:'chatbot'});
     }
 
@@ -364,7 +363,14 @@
 
   function sheetPost(o){
     if(!SHEET_URL) return;
-    var body=JSON.stringify(o);
+    /* Sheets parses a value starting with = + - @ as a formula, so "+91 98…"
+       lands as #ERROR!. A leading apostrophe forces text and is not displayed. */
+    var safe={};
+    Object.keys(o).forEach(function(k){
+      var v=o[k];
+      safe[k]=(typeof v==='string'&&/^[=+\-@]/.test(v))?"'"+v:v;
+    });
+    var body=JSON.stringify(safe);
     try{
       var blob=new Blob([body],{type:'text/plain;charset=UTF-8'});
       if(navigator.sendBeacon&&navigator.sendBeacon(SHEET_URL,blob)) return;
