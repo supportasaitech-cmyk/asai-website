@@ -51,6 +51,9 @@ p{text-wrap:pretty}
 /* grain overlay — hides the softness of phone-shot source images */
 .grain{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.30;mix-blend-mode:multiply;
   background-image:var(--noise);background-size:170px 170px}
+/* A fixed blended layer repaints the whole viewport on every scroll frame,
+   which is what made the top of the page shimmer on phones. */
+@media(max-width:720px){.grain{display:none}}
 
 /* ---------------- announcement + masthead ---------------- */
 .ann{background:linear-gradient(90deg,#0F5A41,#14130F 42%,#14130F 62%,#6B4F1E);color:var(--paper);text-align:center;padding:9px 16px}
@@ -72,6 +75,7 @@ p{text-wrap:pretty}
 .bagbtn:hover{background:var(--ink);color:var(--paper)}
 .bagbtn b{font-weight:600}
 body.scrolled .mast .word{padding:0;height:0;overflow:hidden;opacity:0}
+  .mast .word{transition:height .34s var(--e),padding .34s var(--e),opacity .24s var(--e)}
 
 /* ---------------- hero ---------------- */
 .hero{display:grid;grid-template-columns:1.32fr .68fr;gap:0;border-bottom:1px solid var(--ink)}
@@ -344,8 +348,11 @@ body.mj-open #mj{transform:none;opacity:1;pointer-events:auto}
 }
 @media(max-width:980px){
   .hero{grid-template-columns:1fr}
-  .hero-l{padding:40px 0 34px;border-right:0;border-bottom:1px solid var(--ink)}
-  .hero-r img{min-height:520px}
+  /* Image leads on narrow screens. Stacked the other way the hero shot began
+     a full screen down, so phones landed on type alone. */
+  .hero-r{order:-1;border-radius:0}
+  .hero-l{padding:34px 0;border-right:0;border-top:1px solid var(--ink)}
+  .hero-r img{min-height:clamp(340px,52svh,460px)}
   .bf-top{grid-template-columns:1fr;gap:24px}
   .bfstage{grid-template-columns:1fr}
   .bfmain{min-height:440px}
@@ -694,7 +701,12 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
 const rev=()=>document.querySelectorAll('[data-r]:not(.in)').forEach(el=>io.observe(el));
 
 addEventListener('scroll',()=>{
-  document.body.classList.toggle('scrolled',scrollY>150);
+  /* Collapsing the masthead removes its own height from the page, moving
+     scrollY. A single threshold let that shift cross back over the line and
+     the header flickered. Collapse at 150, restore only once well below it. */
+  const b=document.body;
+  if(!b.classList.contains('scrolled')){ if(scrollY>150) b.classList.add('scrolled'); }
+  else if(scrollY<70) b.classList.remove('scrolled');
 },{passive:true});
 
 /* ---------------- ticker ---------------- */
