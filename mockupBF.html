@@ -383,6 +383,11 @@ body.mj-open #mj{transform:none;opacity:1;pointer-events:auto}
 @media(max-width:900px){
   .links{display:none}
   .heroin{grid-template-columns:1fr;gap:26px}
+  /* Once the hero is one column the stage must stop hugging the right edge at
+     42vw, which left the whole left side of the screen empty. */
+  .hstage{justify-self:center;margin-inline:auto;max-width:min(360px,82vw)}
+  .hvid{max-width:none;justify-self:auto;transform:rotateY(-4deg) rotateX(2deg)}
+  .heroin .lede{max-width:none}
   .hvid{max-width:min(330px,72vw);justify-self:start;order:-1}
   .ed .vwrap{max-width:none}
   .fourgrid{grid-template-columns:1fr}
