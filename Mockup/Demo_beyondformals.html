@@ -143,25 +143,42 @@ p{text-wrap:pretty}
 footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--ink);padding:38px 0 44px}
 .fbot{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;color:var(--grey)}
 
-/* CHATBOT STYLES */
-#fab{position:fixed;right:20px;bottom:20px;z-index:90;background:var(--ink);color:var(--bone);padding:12px 20px;border-radius:100px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:transform .3s var(--e)}
-#fab:hover{transform:translateY(-3px)}
-#fab .dot{width:8px;height:8px;border-radius:50%;background:#5FBE94}
-#chatbot-box{position:fixed;right:20px;bottom:20px;z-index:99;width:min(380px,calc(100vw - 30px));height:540px;background:var(--bone);border:1px solid var(--ink);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+/* GLASSMORPHISM CHATBOT BUTTON (Shifted far left for mobile visibility) */
+#fab{
+  position:fixed; right:30px; bottom:24px; z-index:99999;
+  background:rgba(24, 24, 22, 0.85); color:#F4F2EE;
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(0, 240, 200, 0.5);
+  padding:14px 22px; border-radius:100px; cursor:pointer;
+  display:flex; align-items:center; gap:10px;
+  box-shadow:0 10px 30px rgba(0,240,200,0.25);
+  transition:transform .3s var(--e);
+}
+#fab:hover{transform:translateY(-3px); border-color:#00f0c8;}
+#fab .dot{width:9px; height:9px; border-radius:50%; background:#00f0c8; box-shadow:0 0 10px #00f0c8}
+
+#chatbot-box{
+  position:fixed; right:30px; bottom:24px; z-index:100000;
+  width:min(380px,calc(100vw - 30px)); max-height:min(500px,calc(100svh - 40px));
+  background:rgba(244, 242, 238, 0.95); backdrop-filter:blur(16px);
+  border:1px solid rgba(0, 240, 200, 0.4); border-radius:20px;
+  display:none; flex-direction:column; overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,0.45);
+}
 #chatbot-box.open{display:flex}
-.cb-head{background:var(--ink);color:var(--bone);padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
-.cb-head b{font-family:'Bodoni',serif;font-size:18px}
-.cb-head button{cursor:pointer;font-size:18px;color:var(--faint)}
-.cb-body{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:12px}
-.cb-msg{max-width:85%;padding:10px 14px;font-size:13.5px;line-height:1.45;border-radius:12px}
-.cb-msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:2px}
-.cb-msg.user{background:var(--ink);color:var(--bone);align-self:flex-end;border-bottom-right-radius:2px}
-.cb-options{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.cb-options button{background:#fff;border:1px solid var(--gold);color:var(--ink);padding:8px 12px;text-align:left;border-radius:8px;font-size:12px;cursor:pointer;transition:.2s}
-.cb-options button:hover{background:var(--gold);color:#fff}
-.cb-foot{padding:12px;border-top:1px solid var(--line);background:#fff;display:flex;gap:8px}
-.cb-foot input{flex:1;border:1px solid var(--line-s);padding:8px 12px;border-radius:100px;font-size:13px}
-.cb-foot button{background:var(--ink);color:var(--bone);padding:8px 14px;border-radius:100px;cursor:pointer;font-size:12px}
+.cb-head{background:var(--ink); color:var(--bone); padding:14px 18px; display:flex; justify-content:space-between; align-items:center; flex:none}
+.cb-head b{font-family:'Bodoni',serif; font-size:18px}
+.cb-head button{cursor:pointer; font-size:18px; color:var(--faint)}
+.cb-body{flex:1; overflow-y:auto; padding:15px; display:flex; flex-direction:column; gap:12px}
+.cb-msg{max-width:85%; padding:10px 14px; font-size:13.5px; line-height:1.45; border-radius:12px}
+.cb-msg.bot{background:#fff; border:1px solid var(--line); align-self:flex-start; border-bottom-left-radius:2px}
+.cb-msg.user{background:var(--ink); color:var(--bone); align-self:flex-end; border-bottom-right-radius:2px}
+.cb-options{display:flex; flex-direction:column; gap:6px; margin-top:8px}
+.cb-options button{background:#fff; border:1px solid var(--gold); color:var(--ink); padding:9px 12px; text-align:left; border-radius:8px; font-size:12px; cursor:pointer; transition:.2s; font-weight:600}
+.cb-options button:hover{background:var(--gold); color:#fff}
+.cb-foot{padding:12px; border-top:1px solid var(--line); background:#fff; display:flex; gap:8px; flex:none}
+.cb-foot input{flex:1; border:1px solid var(--line-s); padding:8px 12px; border-radius:100px; font-size:13px}
+.cb-foot button{background:var(--ink); color:var(--bone); padding:8px 14px; border-radius:100px; cursor:pointer; font-size:12px}
 
 @media(max-width:900px){
   .heroin{grid-template-columns:1fr; text-align:center}
@@ -170,6 +187,10 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--ink);padding:3
   .hcta{justify-content:center}
   .hstage{justify-self:center; margin:14px auto 0; max-width:min(280px,72vw)}
   .fourgrid, .ed{grid-template-columns:1fr}
+  
+  /* SHIFTED WAY INSIDE LEFT ON MOBILE (Approx 2-3 inches / 75px from right edge) */
+  #fab{right:75px; bottom:20px; padding:12px 20px; background:rgba(24, 24, 22, 0.92); border:2px solid #00f0c8;}
+  #chatbot-box{right:16px; bottom:20px; width:calc(100vw - 32px); max-height:calc(100svh - 30px)}
 }
 </style>
 </head>
@@ -251,29 +272,29 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--ink);padding:3
       <div class="pic">
         <span class="flag m">Completed</span>
         <img class="main" src="assets/I4.jpg" alt="Modern Villa">
-        <img class="alt" src="assets/I5.jpg" alt="Modern Villa Night">
+        <img class="alt" src="assets/I1.jpg" alt="Modern Villa Angle">
       </div>
       <div class="pm"><div><h3>The Horizon Villa</h3><div class="sub">Seaview Duplex, Vizag</div></div><div class="px">Turnkey</div></div>
     </div>
     <div class="card">
       <div class="pic">
         <span class="flag m">Ongoing</span>
-        <img class="main" src="assets/I6.jpg" alt="Minimalist Residence">
-        <img class="alt" src="assets/I7.jpg" alt="Minimalist Residence Angle">
+        <img class="main" src="assets/I2.jpg" alt="Minimalist Residence">
+        <img class="alt" src="assets/I3.jpg" alt="Minimalist Residence Angle">
       </div>
       <div class="pm"><div><h3>Zenith Heights</h3><div class="sub">4BHK Luxury Apartment</div></div><div class="px">Interiors</div></div>
     </div>
     <div class="card">
       <div class="pic">
-        <img class="main" src="assets/I8.jpg" alt="Commercial Complex">
-        <img class="alt" src="assets/I9.jpg" alt="Commercial Complex Detail">
+        <img class="main" src="assets/I3.jpg" alt="Commercial Complex">
+        <img class="alt" src="assets/I4.jpg" alt="Commercial Complex Detail">
       </div>
       <div class="pm"><div><h3>Apex Corporate Plaza</h3><div class="sub">Structural Engineering</div></div><div class="px">Commercial</div></div>
     </div>
     <div class="card">
       <div class="pic">
-        <img class="main" src="assets/I10.jpg" alt="Penthouse Interior">
-        <img class="alt" src="assets/I11.jpg" alt="Penthouse Interior Angle">
+        <img class="main" src="assets/I1.jpg" alt="Penthouse Interior">
+        <img class="alt" src="assets/I2.jpg" alt="Penthouse Interior Angle">
       </div>
       <div class="pm"><div><h3>The Oak Penthouse</h3><div class="sub">Custom Woodwork & Living</div></div><div class="px">Turnkey</div></div>
     </div>
@@ -318,8 +339,8 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--ink);padding:3
       <div class="quote">“Building durable structures with artistic precision since inception in Vizag.”</div>
       <p class="grey" style="margin-top:14px;">RVV Homes brings together elite architects, licensed engineers, master craftsmen, and interior designers to build spaces that last generations.</p>
       <div class="cutins">
-        <div class="cutin"><img src="assets/I10.jpg" alt="Engineers"><span>Licensed Engineers</span></div>
-        <div class="cutin"><img src="assets/I11.jpg" alt="Materials"><span>A-Grade Materials</span></div>
+        <div class="cutin"><img src="assets/I1.jpg" alt="Engineers"><span>Licensed Engineers</span></div>
+        <div class="cutin"><img src="assets/I2.jpg" alt="Materials"><span>A-Grade Materials</span></div>
         <div class="cutin"><img src="assets/I3.jpg" alt="Support"><span>24/7 Helpline</span></div>
       </div>
     </div>
@@ -346,16 +367,16 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--ink);padding:3
   </div>
   <div class="cb-body" id="cb-log">
     <div class="cb-msg bot">
-      Hello! Welcome to <b>RVV Homes</b> (Vizag). I'm your virtual assistant. How can I help you build your dream project today?
+      Namaste! Welcome to <b>RVV Homes</b> (Vizag). I am your dedicated architectural & construction concierge. How may we assist your project today?
       <div class="cb-options">
-        <button onclick="handleBotChoice('catalog')">?? Download / View Catalogs</button>
-        <button onclick="handleBotChoice('meeting')">?? Book Site Meeting / Call</button>
-        <button onclick="handleBotChoice('cost')">?? Estimate Construction Cost</button>
+        <button onclick="handleBotChoice('catalog')">?? View Architectural & Villa Catalogs</button>
+        <button onclick="handleBotChoice('meeting')">?? Schedule Site Visit / Call with Engineer</button>
+        <button onclick="handleBotChoice('cost')">?? Get Turnkey Construction Estimate</button>
       </div>
     </div>
   </div>
   <div class="cb-foot">
-    <input type="text" id="cb-input" placeholder="Type your message..." onkeypress="if(event.key==='Enter')sendUserMsg()">
+    <input type="text" id="cb-input" placeholder="Type your query here..." onkeypress="if(event.key==='Enter')sendUserMsg()">
     <button onclick="sendUserMsg()">Send</button>
   </div>
 </div>
@@ -365,6 +386,15 @@ function toggleChat(){
   const box = document.getElementById('chatbot-box');
   box.classList.toggle('open');
 }
+
+// Close chatbot when clicking anywhere outside on the screen
+window.addEventListener('click', function(e) {
+  const box = document.getElementById('chatbot-box');
+  const fab = document.getElementById('fab');
+  if(box.classList.contains('open') && !box.contains(e.target) && !fab.contains(e.target)){
+    box.classList.remove('open');
+  }
+});
 
 function appendMsg(text, sender){
   const log = document.getElementById('cb-log');
@@ -377,19 +407,19 @@ function appendMsg(text, sender){
 
 function handleBotChoice(choice){
   if(choice === 'catalog'){
-    appendMsg("?? Download / View Catalogs", "user");
+    appendMsg("?? View Architectural & Villa Catalogs", "user");
     setTimeout(() => {
-      appendMsg("Here are our primary project catalogs:<br>• <a href='assets/V1.mp4' target='_blank'><b>Luxury Villas Portfolio (PDF/Video)</b></a><br>• <a href='assets/V2.mp4' target='_blank'><b>Interior & Woodwork Lookbook</b></a><br><br>Would you like me to connect you directly with our Chief Engineer on WhatsApp?", "bot");
+      appendMsg("Here are our featured resource links:<br>• <a href='assets/V1.mp4' target='_blank'><b>?? Download Villa & Duplex Portfolio (Video/PDF)</b></a><br>• <a href='assets/V2.mp4' target='_blank'><b>?? Interior Styling & Woodwork Lookbook</b></a><br><br>Would you like our lead architect to WhatsApp you our complete physical brochure?", "bot");
     }, 500);
   } else if(choice === 'meeting'){
-    appendMsg("?? Book Site Meeting / Call", "user");
+    appendMsg("?? Schedule Site Visit / Call with Engineer", "user");
     setTimeout(() => {
-      appendMsg("We would love to visit your plot or meet at our Vizag office. Please share your <b>Name, Phone Number, and preferred date</b> or call our direct line at <b>9933771117</b>.", "bot");
+      appendMsg("We provide free site inspections across Vizag! Please drop your <b>Name, Phone Number, and preferred date/time</b> here, or call us directly right now at <b>9933771117</b>.", "bot");
     }, 500);
   } else if(choice === 'cost'){
-    appendMsg("?? Estimate Construction Cost", "cost");
+    appendMsg("?? Get Turnkey Construction Estimate", "user");
     setTimeout(() => {
-      appendMsg("Our turnkey construction packages in Vizag generally range from standard to ultra-luxury finishes. Please share your approximate plot area (in square yards/feet) to get a customized estimate.", "bot");
+      appendMsg("Our packages cover everything from standard civil construction to luxury turnkey interiors. Please share your plot size (e.g., 200 sq. yards) and floors desired for a preliminary quote.", "bot");
     }, 500);
   }
 }
@@ -402,7 +432,7 @@ function sendUserMsg(){
   input.value = '';
   
   setTimeout(() => {
-    appendMsg("Thank you for your message! Our team at RVV Homes (Vizag) has logged your request. You can also call us directly right now at <b>9933771117</b> for immediate assistance.", "bot");
+    appendMsg("Thank you! Your query has been logged with our Vizag office team. A senior engineer will review your specifications and contact you shortly. For urgent inquiries, call <b>9933771117</b>.", "bot");
   }, 700);
 }
 </script>
