@@ -143,12 +143,12 @@ p{text-wrap:pretty}
 footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--ink);padding:38px 0 44px}
 .fbot{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;color:var(--grey)}
 
-/* CHATBOT STYLES (Clean Mobile FAB positioning) */
-#fab{position:fixed;right:20px;bottom:24px;z-index:90;background:var(--ink);color:var(--bone);padding:12px 20px;border-radius:100px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .3s var(--e)}
+/* CHATBOT STYLES (Permanently fixed & shifted inward) */
+#fab{position:fixed;right:24px;bottom:24px;z-index:9999;background:var(--ink);color:var(--bone);padding:12px 20px;border-radius:100px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .3s var(--e)}
 #fab:hover{transform:translateY(-3px)}
 #fab .dot{width:8px;height:8px;border-radius:50%;background:#5FBE94}
 
-#chatbot-box{position:fixed;right:20px;bottom:24px;z-index:99;width:min(380px,calc(100vw - 30px));max-height:min(500px,calc(100svh - 40px));background:var(--bone);border:1px solid var(--ink);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#chatbot-box{position:fixed;right:24px;bottom:24px;z-index:10000;width:min(380px,calc(100vw - 30px));max-height:min(500px,calc(100svh - 40px));background:var(--bone);border:1px solid var(--ink);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 #chatbot-box.open{display:flex}
 .cb-head{background:var(--ink);color:var(--bone);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex:none}
 .cb-head b{font-family:'Bodoni',serif;font-size:18px}
@@ -172,9 +172,8 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--ink);padding:3
   .hstage{justify-self:center; margin:14px auto 0; max-width:min(280px,72vw)}
   .fourgrid, .ed{grid-template-columns:1fr}
   
-  /* Shift FAB further inward and keep text on one clean line */
-  #fab{right:20px; bottom:24px; padding:10px 16px; font-size:11px; letter-spacing:.12em}
-
+  /* Shift FAB 2 inches / 28px inward from right edge so it's fully visible and on landing */
+  #fab{right:28px; bottom:20px; padding:12px 18px; font-size:12px}
   #chatbot-box{right:16px; bottom:20px; width:calc(100vw - 32px); max-height:calc(100svh - 30px)}
 }
 </style>
